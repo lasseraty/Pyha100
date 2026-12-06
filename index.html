@@ -60,6 +60,12 @@ a { color:var(--blue) }
 #chart { display:block; min-width:640px; width:100%; height:auto }
 .chart-key,.legend { display:flex; flex-wrap:wrap; gap:8px 18px; color:var(--muted); align-items:center; }
 .chart-key { margin:8px 0 3px; font-size:.85rem }
+.chart-key { align-items:flex-start }
+.chart-athlete { display:grid; gap:4px; }
+.chart-history { display:flex; align-items:center; gap:4px; font-size:.81rem; }
+.chart-history input { margin:0; accent-color:var(--actual); }
+.chart-history.tommi input { accent-color:var(--tommi); }
+.chart-history input:disabled + span { color:var(--muted); }
 .chart-key span,.legend span { display:inline-flex; align-items:center; gap:6px; }
 .line-key { display:inline-block; width:24px; border-top:3px solid var(--actual); }
 .line-key.plan { border-top:2px dashed var(--plan); }
@@ -133,7 +139,17 @@ tfoot tr:first-child td { font-weight:750 }
   <div class="top" id="athlete-detail">
     <section class="card chart-card" aria-labelledby="chart-title">
       <h2 id="chart-title">Hiihtokilometrit kumulatiivisesti</h2>
-      <div class="chart-key"><span><i class="line-key"></i><b id="actual-lasse"></b></span><span><i class="line-key tommi"></i><b id="actual-tommi"></b></span><span><i class="line-key plan"></i>Vertailusuunnitelma (550 km)</span></div>
+      <div class="chart-key">
+        <div class="chart-athlete">
+          <span><i class="line-key"></i><b id="actual-lasse"></b></span>
+          <label class="chart-history"><input type="checkbox" id="history-lasse" aria-label="Lasse · talvi 2025–2026" aria-controls="chart"><span id="history-caption-lasse">2026</span></label>
+        </div>
+        <div class="chart-athlete">
+          <span><i class="line-key tommi"></i><b id="actual-tommi"></b></span>
+          <label class="chart-history tommi"><input type="checkbox" id="history-tommi" aria-label="Tommi · talvi 2025–2026" aria-controls="chart"><span id="history-caption-tommi">2026</span></label>
+        </div>
+        <span><i class="line-key plan"></i>Vertailusuunnitelma (550 km)</span>
+      </div>
       <div class="chart-scroll" tabindex="0" aria-label="Hiihtokilometrien kaavio">
         <svg id="chart" viewBox="0 0 800 346" role="img" aria-labelledby="chart-description"></svg>
       </div>
@@ -143,6 +159,8 @@ tfoot tr:first-child td { font-weight:750 }
           <span class="target-value">Vertailu <strong id="chart-target"></strong></span>
           <span class="lasse-label">Lasse <strong id="chart-lasse"></strong></span>
           <span class="tommi-label">Tommi <strong id="chart-tommi"></strong></span>
+          <span class="lasse-label" id="week-history-lasse" hidden>Lasse 2026 <strong id="chart-history-lasse"></strong></span>
+          <span class="tommi-label" id="week-history-tommi" hidden>Tommi 2026 <strong id="chart-history-tommi"></strong></span>
         </div>
       </div>
     </section>
@@ -180,7 +198,7 @@ tfoot tr:first-child td { font-weight:750 }
     <p class="footnote" id="calendar-note"></p>
   </section>
 </main>
-<script type="application/json" id="local-preview-data">{"lasse":{"asOf":"2026-12-06","activities":[{"date":"2026-11-29","sport":"ski","name":"Season opener @Oittaa","km":8.15,"seconds":2959,"kcal":736,"id":21164607594},{"date":"2026-12-01","sport":"bike","name":"Morning Ride","km":null,"seconds":3215,"kcal":575,"id":21185462947},{"date":"2026-12-03","sport":"bike","name":"Afternoon Ride","km":null,"seconds":2101,"kcal":425,"id":21216006343},{"date":"2026-12-04","sport":"run","name":"Afternoon Run","km":4.98,"seconds":1979,"kcal":458,"id":21227389554},{"date":"2026-12-05","sport":"gym","name":"Morning Weight Training","km":null,"seconds":2913,"kcal":353,"id":21235037421},{"date":"2026-12-05","sport":"walk","name":"Kävely","km":5.43,"seconds":4093,"kcal":474,"id":21236094191},{"date":"2026-12-06","sport":"ski","name":"Pertsaa oittaalla","km":10.24,"seconds":3203,"kcal":813,"id":21245651907}],"resilience":{"2026-11-29":"Adequate","2026-11-30":"Adequate","2026-12-01":"Adequate","2026-12-02":"Adequate","2026-12-03":"Adequate","2026-12-04":"Solid","2026-12-05":"Solid","2026-12-06":"Solid"},"ouraWeeks":{"2026-48":{"cardio":252,"vo2":38},"2026-49":{"cardio":296,"vo2":38}},"beerDates":["2026-12-12","2026-12-31","2027-03-07"],"readinessExample":0},"tommi":{"asOf":"2026-12-06","activities":[{"date":"2026-12-04","sport":"ski","name":"Hiihto","seconds":3562,"km":10.33},{"date":"2026-12-06","sport":"padel","name":"PROJECT 100 KM – Treeni #2","seconds":5478,"kcal":885}],"resilience":{},"ouraWeeks":{},"beerDates":[],"readinessExample":null}}</script>
+<script type="application/json" id="local-preview-data">{"lasse":{"asOf":"2026-12-06","activities":[{"date":"2026-11-29","sport":"ski","name":"Season opener @Oittaa","km":8.15,"seconds":2959,"kcal":736,"id":21164607594},{"date":"2026-12-01","sport":"bike","name":"Morning Ride","km":null,"seconds":3215,"kcal":575,"id":21185462947},{"date":"2026-12-03","sport":"bike","name":"Afternoon Ride","km":null,"seconds":2101,"kcal":425,"id":21216006343},{"date":"2026-12-04","sport":"run","name":"Afternoon Run","km":4.98,"seconds":1979,"kcal":458,"id":21227389554},{"date":"2026-12-05","sport":"gym","name":"Morning Weight Training","km":null,"seconds":2913,"kcal":353,"id":21235037421},{"date":"2026-12-05","sport":"walk","name":"Kävely","km":5.43,"seconds":4093,"kcal":474,"id":21236094191},{"date":"2026-12-06","sport":"ski","name":"Pertsaa oittaalla","km":10.24,"seconds":3203,"kcal":813,"id":21245651907}],"resilience":{"2026-11-29":"Adequate","2026-11-30":"Adequate","2026-12-01":"Adequate","2026-12-02":"Adequate","2026-12-03":"Adequate","2026-12-04":"Solid","2026-12-05":"Solid","2026-12-06":"Solid"},"ouraWeeks":{"2026-48":{"cardio":252,"vo2":38},"2026-49":{"cardio":296,"vo2":38}},"beerDates":["2026-12-12","2026-12-31","2027-03-07"],"readinessExample":0,"previousSeason":{"through":"2026-03-05","skiing":[{"date":"2025-12-29","km":15.26},{"date":"2026-01-02","km":17.01},{"date":"2026-01-03","km":13.94},{"date":"2026-01-06","km":20.2},{"date":"2026-01-07","km":8.39},{"date":"2026-01-11","km":30.41},{"date":"2026-01-15","km":4.9},{"date":"2026-01-17","km":18.95},{"date":"2026-01-18","km":18.01},{"date":"2026-01-20","km":18.22},{"date":"2026-01-22","km":17.16},{"date":"2026-01-25","km":16.49},{"date":"2026-01-26","km":13.34},{"date":"2026-01-31","km":18.55},{"date":"2026-02-01","km":15.55},{"date":"2026-02-06","km":17.98},{"date":"2026-02-07","km":15.17},{"date":"2026-02-08","km":21.03},{"date":"2026-02-15","km":19.42},{"date":"2026-02-16","km":15.29},{"date":"2026-02-17","km":19.4},{"date":"2026-02-18","km":27.38},{"date":"2026-02-20","km":15.68},{"date":"2026-02-22","km":10.05},{"date":"2026-02-23","km":14.71},{"date":"2026-02-25","km":15.85},{"date":"2026-02-28","km":25.05},{"date":"2026-03-05","km":6.07}]}},"tommi":{"asOf":"2026-12-06","activities":[{"date":"2026-12-04","sport":"ski","name":"Hiihto","seconds":3562,"km":10.33},{"date":"2026-12-06","sport":"padel","name":"PROJECT 100 KM – Treeni #2","seconds":5478,"kcal":885}],"resilience":{},"ouraWeeks":{},"beerDates":[],"readinessExample":null,"previousSeason":{"through":null,"skiing":[]}}}</script>
 <script>
 "use strict";
 const start = "2026-11-29";
@@ -219,6 +237,9 @@ function division(km) {
 const planStart = iso(addDays(parse(start),-1));
 const planEnd = goals.at(-1).date;
 const plan = [{date:planStart,km:0},...goals];
+const shiftYear = (date,years) => (Number(date.slice(0,4))+years)+date.slice(4);
+const previousStart = shiftYear(start,-1);
+const previousEnd = shiftYear(planEnd,-1);
 function plannedKm(date) {
   const endIndex = plan.findIndex(goal => goal.date >= date);
   const from = plan[endIndex-1];
@@ -456,6 +477,10 @@ function renderSummary(people) {
 }
 function renderChart(people, weeks) {
   const chart = byId("chart");
+  const select = byId("chart-week");
+  const selectedWeek = select.value;
+  chart.replaceChildren();
+  select.replaceChildren();
   const svg = (tag,attrs,text,parent=chart) => {
     const element = document.createElementNS("http://www.w3.org/2000/svg",tag);
     for (const [key,value] of Object.entries(attrs)) element.setAttribute(key,value);
@@ -464,7 +489,12 @@ function renderChart(people, weeks) {
     return element;
   };
   const x = date => 51 + 717*daysBetween(planStart,date)/daysBetween(planStart,planEnd);
-  const maxKm = Math.max(550,...people.map(({skiKm}) => Math.ceil(skiKm/100)*100));
+  const histories = people.map(({key,data}) => {
+    const history = data?.previousSeason;
+    return history?.through && byId("history-"+key).checked ? history : null;
+  });
+  const totals = people.map(({skiKm},index) => Math.max(skiKm,sum(histories[index]?.skiing ?? [],"km")));
+  const maxKm = Math.max(550,...totals.map(km => Math.ceil(km/100)*100));
   const y = km => 292-km*238/maxKm;
   const point = ({date,km}) => x(date)+","+y(km);
   const line = (x1,y1,x2,y2,stroke) => svg("line",{x1,y1,x2,y2,stroke});
@@ -477,7 +507,6 @@ function renderChart(people, weeks) {
       ? sum(skiing.filter(ski => ski.date <= sunday),"km") : null);
     return {week,date,target,actual};
   });
-  const select = byId("chart-week");
   for (const {key,name,data,skiKm} of people) {
     byId("actual-"+key).textContent = name+" ("+(data?.asOf ? distance(skiKm) : "ei tietoja")+")";
   }
@@ -493,6 +522,21 @@ function renderChart(people, weeks) {
   const weekHighlight = svg("line",{y1:y(maxKm),y2:y(0),stroke:"#a4bad2","stroke-width":1,"stroke-dasharray":"3 3"});
   line(51,y(0),768,y(0),"#6985a3");
   svg("polyline",{points:plan.map(point).join(" "),fill:"none",stroke:"var(--plan)","stroke-width":2.5,"stroke-dasharray":"7 4"});
+  people.forEach(({color,name},index) => {
+    const history = histories[index];
+    if (!history) return;
+    const entries = history.skiing.slice().sort((a,b) => a.date.localeCompare(b.date));
+    let km = 0;
+    let path = "M"+x(start)+","+y(0);
+    for (const entry of entries) {
+      km += entry.km;
+      path += " H"+x(shiftYear(entry.date,1))+" V"+y(km);
+    }
+    path += " H"+x(shiftYear(history.through,1));
+    const curve = svg("path",{d:path,fill:"none",stroke:color,"stroke-width":2.4,
+      "stroke-dasharray":"9 3 2 3","stroke-opacity":.8});
+    svg("title",{},name+" · talvi 2025–2026 · "+distance(km),curve);
+  });
   people.forEach(({color,dash},index) => {
     const points = weekly.filter(item => item.actual[index] !== null)
       .map(item => point({date:item.date,km:item.actual[index]}));
@@ -532,9 +576,15 @@ function renderChart(people, weeks) {
     byId("chart-target").textContent = distance(target);
     people.forEach(({key},index) => {
       byId("chart-"+key).textContent = actual[index] === null ? "–" : distance(actual[index]);
+      const history = histories[index];
+      byId("week-history-"+key).hidden = !history;
+      const previousDate = shiftYear(date,-1);
+      byId("chart-history-"+key).textContent = history && previousDate <= history.through
+        ? distance(sum(history.skiing.filter(ski => ski.date <= previousDate),"km")) : "–";
     });
   }
-  select.value = String(Math.max(0,weekly.findLastIndex(({actual}) => actual.some(value => value !== null))));
+  select.value = selectedWeek ? selectedWeek :
+    String(Math.max(0,weekly.findLastIndex(({actual}) => actual.some(value => value !== null))));
   select.onchange = showWeek;
   showWeek();
 }
@@ -583,6 +633,13 @@ function validateData(data) {
   if (!data.beerDates.every(date => validDate(date) && date >= start && date <= seasonEnd)) {
     throw new Error("Tarkista kalenterimerkintöjen päivät.");
   }
+  const history = data.previousSeason;
+  if (history !== undefined && (!record(history) || !Array.isArray(history.skiing) ||
+      (history.through !== null && (!validDate(history.through) || history.through < previousStart || history.through > previousEnd)) ||
+      !history.skiing.every(entry => record(entry) && validDate(entry.date) && validNumber(entry.km) &&
+        entry.date >= previousStart && history.through !== null && entry.date <= history.through))) {
+    throw new Error("Tarkista talven 2025–2026 hiihtohistoria.");
+  }
   return data;
 }
 const weeks = Array.from({length:15},(_,index) => seasonWeek(index));
@@ -626,6 +683,14 @@ function renderAthletes() {
   byId("calendar-note").textContent = "Kesto on kaikkien kirjattujen lajien yhteiskesto minuutin tarkkuudella. Hiihtokilometrit lasketaan kirjatuista matkoista.";
   mountCalendar(people);
   renderSummary(people);
+  for (const {key,data} of people) {
+    const toggle = byId("history-"+key);
+    const history = data?.previousSeason;
+    toggle.disabled = !history?.through;
+    byId("history-caption-"+key).textContent = history?.through
+      ? "2026 · "+distance(sum(history.skiing,"km")) : "2026 · ei tietoja";
+    toggle.onchange = () => renderChart(people,weeks);
+  }
   renderChart(people,weeks);
 }
 async function loadHostedData() {
