@@ -1,0 +1,23 @@
+{
+  "asOf": "2026-12-06",
+  "activities": [
+    {
+      "date": "2026-12-04",
+      "sport": "ski",
+      "name": "Hiihto",
+      "seconds": 3562,
+      "km": 10.33
+    },
+    {
+      "date": "2026-12-06",
+      "sport": "padel",
+      "name": "PROJECT 100 KM – Treeni #2",
+      "seconds": 5478,
+      "kcal": 885
+    }
+  ],
+  "resilience": {},
+  "ouraWeeks": {},
+  "beerDates": [],
+  "readinessExample": null
+}

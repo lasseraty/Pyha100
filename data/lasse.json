@@ -1,0 +1,28 @@
+{
+  "asOf": "2026-12-06",
+  "activities": [
+    {"date":"2026-11-29","sport":"ski","name":"Season opener @Oittaa","km":8.15,"seconds":2959,"kcal":736,"id":21164607594},
+    {"date":"2026-12-01","sport":"bike","name":"Morning Ride","km":null,"seconds":3215,"kcal":575,"id":21185462947},
+    {"date":"2026-12-03","sport":"bike","name":"Afternoon Ride","km":null,"seconds":2101,"kcal":425,"id":21216006343},
+    {"date":"2026-12-04","sport":"run","name":"Afternoon Run","km":4.98,"seconds":1979,"kcal":458,"id":21227389554},
+    {"date":"2026-12-05","sport":"gym","name":"Morning Weight Training","km":null,"seconds":2913,"kcal":353,"id":21235037421},
+    {"date":"2026-12-05","sport":"walk","name":"Kävely","km":5.43,"seconds":4093,"kcal":474,"id":21236094191},
+    {"date":"2026-12-06","sport":"ski","name":"Pertsaa oittaalla","km":10.24,"seconds":3203,"kcal":813,"id":21245651907}
+  ],
+  "resilience": {
+    "2026-11-29": "Adequate",
+    "2026-11-30": "Adequate",
+    "2026-12-01": "Adequate",
+    "2026-12-02": "Adequate",
+    "2026-12-03": "Adequate",
+    "2026-12-04": "Solid",
+    "2026-12-05": "Solid",
+    "2026-12-06": "Solid"
+  },
+  "ouraWeeks": {
+    "2026-48": {"cardio":252,"vo2":38},
+    "2026-49": {"cardio":296,"vo2":38}
+  },
+  "beerDates": ["2026-12-12","2026-12-31","2027-03-07"],
+  "readinessExample": 0
+}
