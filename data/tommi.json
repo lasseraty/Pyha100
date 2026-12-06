@@ -19,5 +19,9 @@
   "resilience": {},
   "ouraWeeks": {},
   "beerDates": [],
-  "readinessExample": null
+  "readinessExample": null,
+  "previousSeason": {
+    "through": null,
+    "skiing": []
+  }
 }
