@@ -44,6 +44,9 @@ a { color:var(--blue) }
 .calendar .metric-people .split > span { min-height:25px; }
 .calendar td .split { font-size:.73rem; }
 .calendar .week-pair { display:grid; grid-template-columns:1fr 1fr; margin-top:3px; font-size:.72rem; }
+.division-note { color:#78501c; }
+.week small.division-marker { color:#78501c; white-space:normal; }
+.elite { color:#78501c; font-weight:750; }
 .line-key { flex:none; }
 [hidden] { display:none !important; }
 .hero { grid-column:1; position:relative; overflow:hidden; min-height:174px; border-radius:18px; border:1px solid #aebfe0; display:flex; align-items:center; padding:22px 18px 22px clamp(76px,10vw,153px); background-color:#24456c; background-image:linear-gradient(90deg,#0d213af2 4%,#0d213ac9 35%,#1231504d 62%,transparent 84%),var(--fell-photo); background-size:cover; background-position:center,60% 55%; }
@@ -160,6 +163,7 @@ tfoot tr:first-child td { font-weight:750 }
       </div>
     </div>
     <p class="subtle">29.11.2026–6.3.2027</p>
+    <p class="subtle division-note" id="division-note"></p>
     <div class="table-scroll" tabindex="0" role="region" aria-label="Viikkokalenteri, vieritettävissä sivusuunnassa">
       <table aria-labelledby="calendar-title">
         <colgroup><col class="label"><col id="calendar-week-columns"></colgroup>
@@ -182,6 +186,7 @@ tfoot tr:first-child td { font-weight:750 }
 const start = "2026-11-29";
 const eventDate = "2027-03-06";
 const seasonEnd = "2027-03-07";
+const eliteThresholdKm = 250;
 const goals = [
   { date:"2026-12-31", km:130 },
   { date:"2027-01-31", km:330 },
@@ -208,6 +213,19 @@ const fi = (number, digits=2) => number.toLocaleString("fi-FI",{maximumFractionD
 const distance = km => fi(km) + " km";
 const sum = (items,key) => items.reduce((total,item) => total + (item[key] ?? 0),0);
 const byId = id => document.getElementById(id);
+function division(km) {
+  return Number(km.toFixed(8)) > eliteThresholdKm ? "ELITE" : "FUN";
+}
+const planStart = iso(addDays(parse(start),-1));
+const planEnd = goals.at(-1).date;
+const plan = [{date:planStart,km:0},...goals];
+function plannedKm(date) {
+  const endIndex = plan.findIndex(goal => goal.date >= date);
+  const from = plan[endIndex-1];
+  const to = plan[endIndex];
+  const fraction = daysBetween(from.date,date)/daysBetween(from.date,to.date);
+  return from.km + fraction*(to.km-from.km);
+}
 function formatTime(seconds) {
   const minutes = Math.round(seconds/60);
   return [[Math.floor(minutes/60),"h"],[minutes%60,"min"]]
@@ -275,6 +293,9 @@ function renderCalendar(weeks, people) {
     cell.title = "Viikko "+week.number+" · "+range+(containsEvent ? " · PYHÄ 100 6.3.2027" : "");
     cell.setAttribute("aria-label",cell.title);
     cell.append(node("small",range));
+    if (week.year === eliteForecastWeek?.year && week.number === eliteForecastWeek.number) {
+      cell.append(node("small","250 km · vertailu","division-marker"));
+    }
     const pair = node("span",undefined,"week-pair");
     for (const {key,name} of people) {
       const marker = node("span",name,key+"-label");
@@ -354,7 +375,7 @@ function renderCalendar(weeks, people) {
   const peopleHeading = node("th","Viikkoluvut");
   peopleHeading.scope = "row";
   peopleRow.append(peopleHeading);
-  const metricRows = ["Hiihto (km)","Kesto (h:min)","Cardio Effort","VO₂ max"].map(name => {
+  const metricRows = ["Hiihto (km)","Kesto (h:min)","Cardio Effort","VO₂ max","Sarja"].map(name => {
     const row = node("tr");
     const label = node("th",name);
     label.scope = "row";
@@ -363,7 +384,7 @@ function renderCalendar(weeks, people) {
   });
   for (const week of weeks) {
     const [first,,,,,,last] = week.dates.map(iso);
-    const sides = people.map(({name,data}) => {
+    const sides = people.map(({name,data,skiing}) => {
       const recorded = data?.asOf && first <= data.asOf && last >= start;
       const completed = recorded ? data.activities.filter(activity => activity.date >= first && activity.date <= last) : [];
       const oura = data?.ouraWeeks[week.year+"-"+week.number];
@@ -371,7 +392,8 @@ function renderCalendar(weeks, people) {
       return {name,recorded,values:[
         recorded ? fi(sum(completed.filter(a => a.sport === "ski"),"km")) : null,
         recorded ? Math.floor(duration/60)+":"+String(duration%60).padStart(2,"0") : null,
-        oura?.cardio ?? null, oura?.vo2 ?? null
+        oura?.cardio ?? null, oura?.vo2 ?? null,
+        recorded ? division(sum(skiing.filter(activity => activity.date <= last),"km")) : null
       ],duration};
     });
     const namesCell = node("td");
@@ -385,7 +407,7 @@ function renderCalendar(weeks, people) {
       for (const {name,recorded,values,duration} of sides) {
         const value = values[index];
         const missing = value === null && recorded;
-        const half = node("span",value ?? (missing ? "–" : ""),missing ? "missing" : "");
+        const half = node("span",value ?? (missing ? "–" : ""),missing ? "missing" : value === "ELITE" ? "elite" : "");
         if (recorded) half.title = name+" · "+(missing ? "Arvo puuttuu" :
           index === 1 ? formatTime(duration*60) : value+(index === 0 ? " km" : ""));
         if (recorded) half.setAttribute("aria-label",half.title);
@@ -401,8 +423,8 @@ function renderSummary(people) {
   const head = node("thead");
   const headings = node("tr");
   headings.append(node("td"));
-  for (const {key,name,data} of people) {
-    const header = node("th",name,key+"-label");
+  for (const {key,name,data,skiKm} of people) {
+    const header = node("th",name+" ("+division(skiKm)+")",key+"-label");
     header.scope = "col";
     if (data?.exampleData) header.append(node("small"," · esimerkki"));
     headings.append(header);
@@ -441,9 +463,6 @@ function renderChart(people, weeks) {
     parent.append(element);
     return element;
   };
-  const planStart = iso(addDays(parse(start),-1));
-  const planEnd = goals.at(-1).date;
-  const plan = [{date:planStart,km:0},...goals];
   const x = date => 51 + 717*daysBetween(planStart,date)/daysBetween(planStart,planEnd);
   const maxKm = Math.max(550,...people.map(({skiKm}) => Math.ceil(skiKm/100)*100));
   const y = km => 292-km*238/maxKm;
@@ -453,11 +472,7 @@ function renderChart(people, weeks) {
   const weekly = weeks.map(week => {
     const sunday = iso(week.dates.at(-1));
     const date = sunday < planEnd ? sunday : planEnd;
-    const endIndex = plan.findIndex(goal => goal.date >= date);
-    const from = plan[endIndex-1];
-    const to = plan[endIndex];
-    const fraction = daysBetween(from.date,date)/daysBetween(from.date,to.date);
-    const target = from.km + fraction*(to.km-from.km);
+    const target = plannedKm(date);
     const actual = people.map(({data,skiing}) => data?.asOf && iso(week.dates[0]) <= data.asOf
       ? sum(skiing.filter(ski => ski.date <= sunday),"km") : null);
     return {week,date,target,actual};
@@ -466,13 +481,15 @@ function renderChart(people, weeks) {
   for (const {key,name,data,skiKm} of people) {
     byId("actual-"+key).textContent = name+" ("+(data?.asOf ? distance(skiKm) : "ei tietoja")+")";
   }
-  svg("title",{id:"chart-description"},"Lassen ja Tommin kumulatiiviset hiihtokilometrit sekä vertailusuunnitelma ISO-viikoittain.");
+  svg("title",{id:"chart-description"},"Lassen ja Tommin kumulatiiviset hiihtokilometrit ja vertailusuunnitelma ISO-viikoittain. ELITE-raja ylittyy yli "+eliteThresholdKm+" kilometrin kohdalla.");
   const tickStep = Math.max(100,Math.ceil(maxKm/600)*100);
   const ticks = Array.from({length:Math.ceil(maxKm/tickStep)},(_,index) => index*tickStep);
   for (const km of [...ticks,maxKm]) {
     line(51,y(km),768,y(km),"#cadaea");
     label(43,y(km)+4,km,{"text-anchor":"end"});
   }
+  svg("line",{x1:51,y1:y(eliteThresholdKm),x2:768,y2:y(eliteThresholdKm),stroke:"#a47a46","stroke-dasharray":"4 4"});
+  label(58,y(eliteThresholdKm)-6,"ELITE yli "+eliteThresholdKm+" km",{fill:"#78501c","font-size":12,"font-weight":700});
   const weekHighlight = svg("line",{y1:y(maxKm),y2:y(0),stroke:"#a4bad2","stroke-width":1,"stroke-dasharray":"3 3"});
   line(51,y(0),768,y(0),"#6985a3");
   svg("polyline",{points:plan.map(point).join(" "),fill:"none",stroke:"var(--plan)","stroke-width":2.5,"stroke-dasharray":"7 4"});
@@ -569,6 +586,10 @@ function validateData(data) {
   return data;
 }
 const weeks = Array.from({length:15},(_,index) => seasonWeek(index));
+const eliteForecastWeek = weeks.find(week => {
+  const sunday = iso(week.dates.at(-1));
+  return division(plannedKm(sunday < planEnd ? sunday : planEnd)) === "ELITE";
+});
 function mountCalendar(people) {
   const latest = currentCalendarIndex();
   let end = latest;
@@ -600,6 +621,8 @@ function renderAthletes() {
   byId("athlete-status").textContent = people.map(({name,data,error}) => error ||
     (name+" · "+(data?.asOf ? fullDate(data.asOf) : "Ei vielä kirjauksia")+
       (data?.exampleData ? " (kuvitteelliset tiedot)" : ""))).join("  |  ");
+  const forecast = eliteForecastWeek ? " · Vertailusuunnitelmassa raja ylittyy viikolla "+eliteForecastWeek.number : "";
+  byId("division-note").textContent = "FUN "+eliteThresholdKm+" km:iin asti · ELITE yli "+eliteThresholdKm+" km"+forecast;
   byId("calendar-note").textContent = "Kesto on kaikkien kirjattujen lajien yhteiskesto minuutin tarkkuudella. Hiihtokilometrit lasketaan kirjatuista matkoista.";
   mountCalendar(people);
   renderSummary(people);
