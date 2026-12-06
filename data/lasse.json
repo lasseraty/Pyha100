@@ -1,13 +1,69 @@
 {
   "asOf": "2026-12-06",
   "activities": [
-    {"date":"2026-11-29","sport":"ski","name":"Season opener @Oittaa","km":8.15,"seconds":2959,"kcal":736,"id":21164607594},
-    {"date":"2026-12-01","sport":"bike","name":"Morning Ride","km":null,"seconds":3215,"kcal":575,"id":21185462947},
-    {"date":"2026-12-03","sport":"bike","name":"Afternoon Ride","km":null,"seconds":2101,"kcal":425,"id":21216006343},
-    {"date":"2026-12-04","sport":"run","name":"Afternoon Run","km":4.98,"seconds":1979,"kcal":458,"id":21227389554},
-    {"date":"2026-12-05","sport":"gym","name":"Morning Weight Training","km":null,"seconds":2913,"kcal":353,"id":21235037421},
-    {"date":"2026-12-05","sport":"walk","name":"Kävely","km":5.43,"seconds":4093,"kcal":474,"id":21236094191},
-    {"date":"2026-12-06","sport":"ski","name":"Pertsaa oittaalla","km":10.24,"seconds":3203,"kcal":813,"id":21245651907}
+    {
+      "date": "2026-11-29",
+      "sport": "ski",
+      "name": "Season opener @Oittaa",
+      "km": 8.15,
+      "seconds": 2959,
+      "kcal": 736,
+      "id": 21164607594
+    },
+    {
+      "date": "2026-12-01",
+      "sport": "bike",
+      "name": "Morning Ride",
+      "km": null,
+      "seconds": 3215,
+      "kcal": 575,
+      "id": 21185462947
+    },
+    {
+      "date": "2026-12-03",
+      "sport": "bike",
+      "name": "Afternoon Ride",
+      "km": null,
+      "seconds": 2101,
+      "kcal": 425,
+      "id": 21216006343
+    },
+    {
+      "date": "2026-12-04",
+      "sport": "run",
+      "name": "Afternoon Run",
+      "km": 4.98,
+      "seconds": 1979,
+      "kcal": 458,
+      "id": 21227389554
+    },
+    {
+      "date": "2026-12-05",
+      "sport": "gym",
+      "name": "Morning Weight Training",
+      "km": null,
+      "seconds": 2913,
+      "kcal": 353,
+      "id": 21235037421
+    },
+    {
+      "date": "2026-12-05",
+      "sport": "walk",
+      "name": "Kävely",
+      "km": 5.43,
+      "seconds": 4093,
+      "kcal": 474,
+      "id": 21236094191
+    },
+    {
+      "date": "2026-12-06",
+      "sport": "ski",
+      "name": "Pertsaa oittaalla",
+      "km": 10.24,
+      "seconds": 3203,
+      "kcal": 813,
+      "id": 21245651907
+    }
   ],
   "resilience": {
     "2026-11-29": "Adequate",
@@ -20,9 +76,136 @@
     "2026-12-06": "Solid"
   },
   "ouraWeeks": {
-    "2026-48": {"cardio":252,"vo2":38},
-    "2026-49": {"cardio":296,"vo2":38}
+    "2026-48": {
+      "cardio": 252,
+      "vo2": 38
+    },
+    "2026-49": {
+      "cardio": 296,
+      "vo2": 38
+    }
   },
-  "beerDates": ["2026-12-12","2026-12-31","2027-03-07"],
-  "readinessExample": 0
+  "beerDates": [
+    "2026-12-12",
+    "2026-12-31",
+    "2027-03-07"
+  ],
+  "readinessExample": 0,
+  "previousSeason": {
+    "through": "2026-03-05",
+    "skiing": [
+      {
+        "date": "2025-12-29",
+        "km": 15.26
+      },
+      {
+        "date": "2026-01-02",
+        "km": 17.01
+      },
+      {
+        "date": "2026-01-03",
+        "km": 13.94
+      },
+      {
+        "date": "2026-01-06",
+        "km": 20.2
+      },
+      {
+        "date": "2026-01-07",
+        "km": 8.39
+      },
+      {
+        "date": "2026-01-11",
+        "km": 30.41
+      },
+      {
+        "date": "2026-01-15",
+        "km": 4.9
+      },
+      {
+        "date": "2026-01-17",
+        "km": 18.95
+      },
+      {
+        "date": "2026-01-18",
+        "km": 18.01
+      },
+      {
+        "date": "2026-01-20",
+        "km": 18.22
+      },
+      {
+        "date": "2026-01-22",
+        "km": 17.16
+      },
+      {
+        "date": "2026-01-25",
+        "km": 16.49
+      },
+      {
+        "date": "2026-01-26",
+        "km": 13.34
+      },
+      {
+        "date": "2026-01-31",
+        "km": 18.55
+      },
+      {
+        "date": "2026-02-01",
+        "km": 15.55
+      },
+      {
+        "date": "2026-02-06",
+        "km": 17.98
+      },
+      {
+        "date": "2026-02-07",
+        "km": 15.17
+      },
+      {
+        "date": "2026-02-08",
+        "km": 21.03
+      },
+      {
+        "date": "2026-02-15",
+        "km": 19.42
+      },
+      {
+        "date": "2026-02-16",
+        "km": 15.29
+      },
+      {
+        "date": "2026-02-17",
+        "km": 19.4
+      },
+      {
+        "date": "2026-02-18",
+        "km": 27.38
+      },
+      {
+        "date": "2026-02-20",
+        "km": 15.68
+      },
+      {
+        "date": "2026-02-22",
+        "km": 10.05
+      },
+      {
+        "date": "2026-02-23",
+        "km": 14.71
+      },
+      {
+        "date": "2026-02-25",
+        "km": 15.85
+      },
+      {
+        "date": "2026-02-28",
+        "km": 25.05
+      },
+      {
+        "date": "2026-03-05",
+        "km": 6.07
+      }
+    ]
+  }
 }
