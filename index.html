@@ -10,7 +10,8 @@
 :root {
   color-scheme: light; --ink:#142d4b; --muted:#465e76; --line:#cadbef;
   --light:#f6faff; --blue:#17549a; --plan:#367cbe; --actual:#147563; --tommi:#933e68;
-  --adequate:#d5e9ff; --solid:#dbedce; --limited:#ffe1bd;
+  --limited:#ff6267; --adequate:#ffdf53; --solid:#75b9ff;
+  --strong:#49bb76; --exceptional:#a9f549;
   font-family: "Segoe UI", system-ui, sans-serif; color:var(--ink);
 }
 * { box-sizing:border-box }
@@ -94,11 +95,11 @@ thead .month:nth-child(odd) { background:#e2e7fb }
 .week small { display:block; font-size:.67rem; font-weight:550; white-space:nowrap; margin-top:1px; }
 .week.event { background:#d8e4ff; color:#174578; outline:1px solid #99b4d7; }
 tbody td { height:36px; background:#edf3fa; border:1px solid #e3eaf4; }
-.adequate { background:var(--adequate); border-color:#bad5f0; }
-.solid { background:var(--solid); border-color:#c5dcba; }
-.limited { background:var(--limited); border-color:#f1ceab; }
-.strong { background:#badfcd; border-color:#8fbda6; }
-.exceptional { background:#cae4e6; border-color:#82b8bd; }
+.limited { background:var(--limited); border-color:#ce373e; }
+.adequate { background:var(--adequate); border-color:#c5a528; }
+.solid { background:var(--solid); border-color:#4e8cc8; }
+.strong { background:var(--strong); border-color:#29824d; }
+.exceptional { background:var(--exceptional); border-color:#71af24; }
 .day-content { display:flex; justify-content:center; align-items:center; }
 .icons { display:flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:2px; }
 .icons a,.icons span[role="img"] { display:inline-flex; align-items:center; font-size:1.03rem; line-height:1.2; text-decoration:none; padding:1px; border-radius:3px; }
@@ -106,7 +107,7 @@ tbody td { height:36px; background:#edf3fa; border:1px solid #e3eaf4; }
 .sport-mark { font:750 .65em/1 "Segoe UI",sans-serif; margin-left:1px; }
 .icons a:hover,.icons a:focus-visible { background:white; outline:2px solid var(--blue); }
 .beer-bottle { display:inline-block; flex:none; width:12px; height:23px; vertical-align:middle; background:linear-gradient(to bottom,#715023 0 12%,#79532c 12% 54%,#edcb79 54% 76%,#79532c 76%); clip-path:polygon(30% 0,70% 0,70% 39%,96% 55%,96% 92%,83% 100%,17% 100%,4% 92%,4% 55%,30% 39%); }
-.rest { color:#526a80; font-size:.77rem; }
+.rest { color:var(--ink); font-size:.77rem; }
 tfoot td { background:#eaf2fc; min-height:24px; font-size:.77rem; font-variant-numeric:tabular-nums; white-space:nowrap; }
 tfoot tr:first-child td { font-weight:750 }
 .missing { color:#52677e; font-weight:450; }
@@ -198,7 +199,7 @@ tfoot tr:first-child td { font-weight:750 }
     <p class="footnote" id="calendar-note"></p>
   </section>
 </main>
-<script type="application/json" id="local-preview-data">{"lasse":{"asOf":"2026-12-06","activities":[{"date":"2026-11-29","sport":"ski","name":"Season opener @Oittaa","km":8.15,"seconds":2959,"kcal":736,"id":21164607594},{"date":"2026-12-01","sport":"bike","name":"Morning Ride","km":null,"seconds":3215,"kcal":575,"id":21185462947},{"date":"2026-12-03","sport":"bike","name":"Afternoon Ride","km":null,"seconds":2101,"kcal":425,"id":21216006343},{"date":"2026-12-04","sport":"run","name":"Afternoon Run","km":4.98,"seconds":1979,"kcal":458,"id":21227389554},{"date":"2026-12-05","sport":"gym","name":"Morning Weight Training","km":null,"seconds":2913,"kcal":353,"id":21235037421},{"date":"2026-12-05","sport":"walk","name":"Kävely","km":5.43,"seconds":4093,"kcal":474,"id":21236094191},{"date":"2026-12-06","sport":"ski","name":"Pertsaa oittaalla","km":10.24,"seconds":3203,"kcal":813,"id":21245651907}],"resilience":{"2026-11-29":"Adequate","2026-11-30":"Adequate","2026-12-01":"Adequate","2026-12-02":"Adequate","2026-12-03":"Adequate","2026-12-04":"Solid","2026-12-05":"Solid","2026-12-06":"Solid"},"ouraWeeks":{"2026-48":{"cardio":252,"vo2":38},"2026-49":{"cardio":296,"vo2":38}},"beerDates":["2026-12-12","2026-12-31","2027-03-07"],"readinessExample":0,"previousSeason":{"through":"2026-03-05","skiing":[{"date":"2025-12-29","km":15.26},{"date":"2026-01-02","km":17.01},{"date":"2026-01-03","km":13.94},{"date":"2026-01-06","km":20.2},{"date":"2026-01-07","km":8.39},{"date":"2026-01-11","km":30.41},{"date":"2026-01-15","km":4.9},{"date":"2026-01-17","km":18.95},{"date":"2026-01-18","km":18.01},{"date":"2026-01-20","km":18.22},{"date":"2026-01-22","km":17.16},{"date":"2026-01-25","km":16.49},{"date":"2026-01-26","km":13.34},{"date":"2026-01-31","km":18.55},{"date":"2026-02-01","km":15.55},{"date":"2026-02-06","km":17.98},{"date":"2026-02-07","km":15.17},{"date":"2026-02-08","km":21.03},{"date":"2026-02-15","km":19.42},{"date":"2026-02-16","km":15.29},{"date":"2026-02-17","km":19.4},{"date":"2026-02-18","km":27.38},{"date":"2026-02-20","km":15.68},{"date":"2026-02-22","km":10.05},{"date":"2026-02-23","km":14.71},{"date":"2026-02-25","km":15.85},{"date":"2026-02-28","km":25.05},{"date":"2026-03-05","km":6.07}]}},"tommi":{"asOf":"2026-12-06","activities":[{"date":"2026-12-04","sport":"ski","name":"Hiihto","seconds":3562,"km":10.33},{"date":"2026-12-06","sport":"padel","name":"PROJECT 100 KM – Treeni #2","seconds":5478,"kcal":885}],"resilience":{},"ouraWeeks":{},"beerDates":[],"readinessExample":null,"previousSeason":{"through":null,"skiing":[]}}}</script>
+<script type="application/json" id="local-preview-data">{"lasse":{"asOf":"2026-12-09","activities":[{"date":"2026-11-29","sport":"ski","name":"Season opener @Oittaa","km":8.15,"seconds":2959,"kcal":736,"id":21164607594},{"date":"2026-12-01","sport":"bike","name":"Morning Ride","km":null,"seconds":3215,"kcal":575,"id":21185462947},{"date":"2026-12-03","sport":"bike","name":"Afternoon Ride","km":null,"seconds":2101,"kcal":425,"id":21216006343},{"date":"2026-12-04","sport":"run","name":"Afternoon Run","km":4.98,"seconds":1979,"kcal":458,"id":21227389554},{"date":"2026-12-05","sport":"gym","name":"Morning Weight Training","km":null,"seconds":2913,"kcal":353,"id":21235037421},{"date":"2026-12-05","sport":"walk","name":"Kävely","km":5.43,"seconds":4093,"kcal":474,"id":21236094191},{"date":"2026-12-06","sport":"ski","name":"Pertsaa oittaalla","km":10.24,"seconds":3203,"kcal":813,"id":21245651907},{"date":"2026-12-08","sport":"run","name":"Juoksu","km":4.21,"seconds":1954,"kcal":443,"garminId":25328553580},{"date":"2026-12-09","sport":"ski","name":"Luisteluhiihto","km":10.54,"seconds":3352,"kcal":723,"garminId":25343716034}],"resilience":{"2026-11-29":"Adequate","2026-11-30":"Adequate","2026-12-01":"Adequate","2026-12-02":"Adequate","2026-12-03":"Adequate","2026-12-04":"Solid","2026-12-05":"Solid","2026-12-06":"Solid","2026-12-07":"Solid","2026-12-08":"Solid","2026-12-09":"Strong"},"ouraWeeks":{"2026-48":{"cardio":252,"vo2":38},"2026-49":{"cardio":296,"vo2":38}},"beerDates":["2026-12-12","2026-12-31","2027-03-07"],"readinessExample":0,"previousSeason":{"through":"2026-03-05","skiing":[{"date":"2025-12-29","km":15.26},{"date":"2026-01-02","km":17.01},{"date":"2026-01-03","km":13.94},{"date":"2026-01-06","km":20.2},{"date":"2026-01-07","km":8.39},{"date":"2026-01-11","km":30.41},{"date":"2026-01-15","km":4.9},{"date":"2026-01-17","km":18.95},{"date":"2026-01-18","km":18.01},{"date":"2026-01-20","km":18.22},{"date":"2026-01-22","km":17.16},{"date":"2026-01-25","km":16.49},{"date":"2026-01-26","km":13.34},{"date":"2026-01-31","km":18.55},{"date":"2026-02-01","km":15.55},{"date":"2026-02-06","km":17.98},{"date":"2026-02-07","km":15.17},{"date":"2026-02-08","km":21.03},{"date":"2026-02-15","km":19.42},{"date":"2026-02-16","km":15.29},{"date":"2026-02-17","km":19.4},{"date":"2026-02-18","km":27.38},{"date":"2026-02-20","km":15.68},{"date":"2026-02-22","km":10.05},{"date":"2026-02-23","km":14.71},{"date":"2026-02-25","km":15.85},{"date":"2026-02-28","km":25.05},{"date":"2026-03-05","km":6.07}]}},"tommi":{"asOf":"2026-12-06","activities":[{"date":"2026-12-04","sport":"ski","name":"Hiihto","seconds":3562,"km":10.33},{"date":"2026-12-06","sport":"padel","name":"PROJECT 100 KM – Treeni #2","seconds":5478,"kcal":885}],"resilience":{},"ouraWeeks":{},"beerDates":[],"readinessExample":null,"previousSeason":{"through":null,"skiing":[]}}}</script>
 <script>
 "use strict";
 const start = "2026-11-29";
