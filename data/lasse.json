@@ -1,5 +1,5 @@
 {
-  "asOf": "2026-12-06",
+  "asOf": "2026-12-09",
   "activities": [
     {
       "date": "2026-11-29",
@@ -63,6 +63,24 @@
       "seconds": 3203,
       "kcal": 813,
       "id": 21245651907
+    },
+    {
+      "date": "2026-12-08",
+      "sport": "run",
+      "name": "Juoksu",
+      "km": 4.21,
+      "seconds": 1954,
+      "kcal": 443,
+      "garminId": 25328553580
+    },
+    {
+      "date": "2026-12-09",
+      "sport": "ski",
+      "name": "Luisteluhiihto",
+      "km": 10.54,
+      "seconds": 3352,
+      "kcal": 723,
+      "garminId": 25343716034
     }
   ],
   "resilience": {
@@ -73,7 +91,10 @@
     "2026-12-03": "Adequate",
     "2026-12-04": "Solid",
     "2026-12-05": "Solid",
-    "2026-12-06": "Solid"
+    "2026-12-06": "Solid",
+    "2026-12-07": "Solid",
+    "2026-12-08": "Solid",
+    "2026-12-09": "Strong"
   },
   "ouraWeeks": {
     "2026-48": {
