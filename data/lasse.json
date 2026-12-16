@@ -1,5 +1,5 @@
 {
-  "asOf": "2026-12-14",
+  "asOf": "2026-12-16",
   "activities": [
     {
       "date": "2026-11-29",
@@ -99,6 +99,15 @@
       "seconds": 4509,
       "kcal": 1060,
       "garminId": 25389139478
+    },
+    {
+      "date": "2026-12-15",
+      "sport": "ski",
+      "name": "Luisteluhiihto",
+      "km": 10.45,
+      "seconds": 4228,
+      "kcal": 941,
+      "garminId": 25406048038
     }
   ],
   "resilience": {
