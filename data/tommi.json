@@ -1,5 +1,5 @@
 {
-  "asOf": "2026-12-13",
+  "asOf": "2026-12-18",
   "activities": [
     {
       "date": "2026-12-04",
@@ -35,7 +35,7 @@
   "resilience": {},
   "ouraWeeks": {},
   "beerDates": [],
-  "readinessExample": null,
+  "readinessExample": 86,
   "previousSeason": {
     "through": null,
     "skiing": []
