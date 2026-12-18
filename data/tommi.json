@@ -32,7 +32,9 @@
       "kcal": 892
     }
   ],
-  "resilience": {},
+  "resilience": {
+    "2026-12-18": "Solid"
+  },
   "ouraWeeks": {},
   "beerDates": [],
   "readinessExample": null,
