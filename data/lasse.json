@@ -1,5 +1,5 @@
 {
-  "asOf": "2026-12-16",
+  "asOf": "2026-12-18",
   "activities": [
     {
       "date": "2026-11-29",
@@ -108,6 +108,15 @@
       "seconds": 4228,
       "kcal": 941,
       "garminId": 25406048038
+    },
+    {
+      "date": "2026-12-17",
+      "sport": "gym",
+      "name": "Voimaharjoittelu",
+      "km": null,
+      "seconds": 2565,
+      "kcal": 297,
+      "garminId": 25423936772
     }
   ],
   "resilience": {
