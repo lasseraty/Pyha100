@@ -35,7 +35,11 @@
   "resilience": {
     "2026-12-18": "Solid"
   },
-  "ouraWeeks": {},
+  "ouraWeeks": {
+    "2026-51": {
+      "cardio": 120
+    }
+  },
   "beerDates": [],
   "readinessExample": null,
   "previousSeason": {
