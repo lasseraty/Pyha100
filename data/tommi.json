@@ -1,5 +1,5 @@
 {
-  "asOf": "2026-12-06",
+  "asOf": "2026-12-13",
   "activities": [
     {
       "date": "2026-12-04",
@@ -14,6 +14,22 @@
       "name": "PROJECT 100 KM – Treeni #2",
       "seconds": 5478,
       "kcal": 885
+    },
+    {
+      "date": "2026-12-10",
+      "sport": "ski",
+      "name": "Treeni #4 – hiihto 10.12.2026",
+      "seconds": 3346,
+      "km": 10.17,
+      "kcal": 715
+    },
+    {
+      "date": "2026-12-13",
+      "sport": "ski",
+      "name": "Treeni #5 – Oittaa",
+      "seconds": 4397,
+      "km": 12.08,
+      "kcal": 892
     }
   ],
   "resilience": {},
