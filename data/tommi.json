@@ -62,11 +62,15 @@
     }
   ],
   "resilience": {
-    "2026-12-18": "Solid"
+    "2026-12-18": "Solid",
+    "2026-12-22": "Strong"
   },
   "ouraWeeks": {
     "2026-51": {
       "cardio": 120
+    },
+    "2026-52": {
+      "cardio": 149
     }
   },
   "beerDates": [],
