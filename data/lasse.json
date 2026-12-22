@@ -1,5 +1,5 @@
 {
-  "asOf": "2026-12-18",
+  "asOf": "2026-12-22",
   "activities": [
     {
       "date": "2026-11-29",
@@ -117,6 +117,33 @@
       "seconds": 2565,
       "kcal": 297,
       "garminId": 25423936772
+    },
+    {
+      "date": "2026-12-20",
+      "sport": "padel",
+      "name": "Padel",
+      "km": null,
+      "seconds": 2514,
+      "kcal": 215,
+      "garminId": 25452916997
+    },
+    {
+      "date": "2026-12-20",
+      "sport": "bike",
+      "name": "Sisäpyöräily",
+      "km": null,
+      "seconds": 1805,
+      "kcal": 271,
+      "garminId": 25453675338
+    },
+    {
+      "date": "2026-12-21",
+      "sport": "gym",
+      "name": "Voimaharjoittelu",
+      "km": null,
+      "seconds": 2281,
+      "kcal": 309,
+      "garminId": 25463880216
     }
   ],
   "resilience": {
@@ -139,7 +166,11 @@
     "2026-12-15": "Solid",
     "2026-12-16": "Solid",
     "2026-12-17": "Strong",
-    "2026-12-18": "Strong"
+    "2026-12-18": "Strong",
+    "2026-12-19": "Strong",
+    "2026-12-20": "Strong",
+    "2026-12-21": "Strong",
+    "2026-12-22": "Strong"
   },
   "ouraWeeks": {
     "2026-48": {
@@ -157,6 +188,7 @@
   },
   "beerDates": [
     "2026-12-12",
+    "2026-12-22",
     "2026-12-31",
     "2027-03-07"
   ],
