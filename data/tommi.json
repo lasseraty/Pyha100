@@ -1,5 +1,5 @@
 {
-  "asOf": "2026-12-22",
+  "asOf": "2026-12-26",
   "activities": [
     {
       "date": "2026-12-04",
@@ -59,18 +59,27 @@
       "name": "Tennis",
       "seconds": 5877,
       "kcal": 821
+    },
+    {
+      "date": "2026-12-25",
+      "sport": "ski",
+      "name": "Hiihto",
+      "seconds": 4113,
+      "km": 13.02,
+      "kcal": 815
     }
   ],
   "resilience": {
     "2026-12-18": "Solid",
-    "2026-12-22": "Strong"
+    "2026-12-22": "Strong",
+    "2026-12-26": "Strong"
   },
   "ouraWeeks": {
     "2026-51": {
       "cardio": 120
     },
     "2026-52": {
-      "cardio": 149
+      "cardio": 400
     }
   },
   "beerDates": [],
