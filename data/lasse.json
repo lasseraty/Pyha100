@@ -1,5 +1,5 @@
 {
-  "asOf": "2026-12-25",
+  "asOf": "2026-12-26",
   "activities": [
     {
       "date": "2026-11-29",
@@ -162,6 +162,15 @@
       "seconds": 4145,
       "kcal": 1033,
       "garminId": 25501456313
+    },
+    {
+      "date": "2026-12-26",
+      "sport": "padel",
+      "name": "Padel",
+      "km": null,
+      "seconds": 6714,
+      "kcal": 1135,
+      "garminId": 25513052003
     }
   ],
   "resilience": {
@@ -191,7 +200,8 @@
     "2026-12-22": "Strong",
     "2026-12-23": "Strong",
     "2026-12-24": "Strong",
-    "2026-12-25": "Strong"
+    "2026-12-25": "Strong",
+    "2026-12-26": "Strong"
   },
   "ouraWeeks": {
     "2026-48": {
