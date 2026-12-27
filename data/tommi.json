@@ -1,5 +1,5 @@
 {
-  "asOf": "2026-12-26",
+  "asOf": "2026-12-27",
   "activities": [
     {
       "date": "2026-12-04",
@@ -74,6 +74,14 @@
       "seconds": 4113,
       "km": 13.02,
       "kcal": 815
+    },
+    {
+      "date": "2026-12-27",
+      "sport": "ski",
+      "name": "Hiihto",
+      "seconds": 4813,
+      "km": 15.7,
+      "kcal": 947
     }
   ],
   "resilience": {
