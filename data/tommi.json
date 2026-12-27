@@ -76,6 +76,13 @@
       "kcal": 815
     },
     {
+      "date": "2026-12-26",
+      "sport": "walk",
+      "name": "Kävely",
+      "seconds": 7200,
+      "kcal": 614
+    },
+    {
       "date": "2026-12-27",
       "sport": "ski",
       "name": "Hiihto",
