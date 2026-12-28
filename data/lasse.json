@@ -1,5 +1,5 @@
 {
-  "asOf": "2026-12-26",
+  "asOf": "2026-12-28",
   "activities": [
     {
       "date": "2026-11-29",
@@ -171,6 +171,15 @@
       "seconds": 6714,
       "kcal": 1135,
       "garminId": 25513052003
+    },
+    {
+      "date": "2026-12-28",
+      "sport": "run",
+      "name": "Espoo Running",
+      "km": 6.83,
+      "seconds": 2892,
+      "kcal": 677,
+      "garminId": 25533144385
     }
   ],
   "resilience": {
@@ -201,7 +210,9 @@
     "2026-12-23": "Strong",
     "2026-12-24": "Strong",
     "2026-12-25": "Strong",
-    "2026-12-26": "Strong"
+    "2026-12-26": "Strong",
+    "2026-12-27": "Strong",
+    "2026-12-28": "Strong"
   },
   "ouraWeeks": {
     "2026-48": {
