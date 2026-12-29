@@ -1,5 +1,5 @@
 {
-  "asOf": "2026-12-27",
+  "asOf": "2026-12-29",
   "activities": [
     {
       "date": "2026-12-04",
@@ -89,6 +89,22 @@
       "seconds": 4813,
       "km": 15.7,
       "kcal": 947
+    },
+    {
+      "date": "2026-12-28",
+      "sport": "walk",
+      "name": "Kävely",
+      "seconds": 5280,
+      "km": 8.43,
+      "kcal": 436
+    },
+    {
+      "date": "2026-12-29",
+      "sport": "ski",
+      "name": "Rullahiihto",
+      "seconds": 4639,
+      "km": 15.28,
+      "kcal": 946
     }
   ],
   "resilience": {
