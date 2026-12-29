@@ -1,5 +1,5 @@
 {
-  "asOf": "2026-12-28",
+  "asOf": "2026-12-29",
   "activities": [
     {
       "date": "2026-11-29",
@@ -180,6 +180,15 @@
       "seconds": 2892,
       "kcal": 677,
       "garminId": 25533144385
+    },
+    {
+      "date": "2026-12-29",
+      "sport": "ski",
+      "name": "Espoo Cross Country Skate Skiing",
+      "km": 12.7,
+      "seconds": 3824,
+      "kcal": 899,
+      "garminId": 25545980191
     }
   ],
   "resilience": {
@@ -212,7 +221,8 @@
     "2026-12-25": "Strong",
     "2026-12-26": "Strong",
     "2026-12-27": "Strong",
-    "2026-12-28": "Strong"
+    "2026-12-28": "Strong",
+    "2026-12-29": "Strong"
   },
   "ouraWeeks": {
     "2026-48": {
